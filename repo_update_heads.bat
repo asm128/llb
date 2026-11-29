@@ -1,24 +1,32 @@
-@echo off
-setlocal
+@REM Array of repositories
+set "repos=llt llc_samples llc_games llc_data llc_samples_data llc_games_data"
+set "brnch=llb_baseline"
 
-pushd "%~dp0" || exit /b 1
-call repo_init.bat --configure-only || goto :failed
-
-for /f "tokens=2" %%P in ('git config -f .gitmodules --get-regexp "^submodule\..*\.path$"') do (
-	git -C "%%P" checkout master
-	if errorlevel 1 goto :failed
-	git -C "%%P" pull --ff-only
-	if errorlevel 1 goto :failed
-	if exist "%%P\repo_init.bat" (
-		call "%%P\repo_init.bat" --configure-only
-		if errorlevel 1 goto :failed
-	)
+@REM Loop through each repository
+@for %%i in (%repos%) do (
+    cd %%i
+    git checkout %brnch%
+    git pull
+    cd ..
+    git add %%i
 )
 
-:done
-popd
-exit /b 0
+@echo git commit -m "Updated submodules to latest heads."
+@echo git push
 
-:failed
-popd
-exit /b 1
+@REM # Array of repositories
+@REM repos=("llc" "llt" "llc_samples" "llc_games" "llc_data" "llc_samples_data" "llc_games_data")
+@REM brnch=llb_baseline
+
+@REM # Loop through each repository
+@REM for repo in "${repos[@]}"
+@REM do
+@REM     cd "$repo"
+@REM     git checkout $brnch
+@REM     git pull
+@REM     cd ..
+@REM     git add "$repo"
+@REM done
+
+@REM # echo git commit -m "Updated submodules to latest heads."
+@REM # echo git push

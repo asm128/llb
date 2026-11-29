@@ -31,3 +31,6 @@
 [submodule "rapidjson"]
 	path = rapidjson
 	url = https://github.com/Tencent/rapidjson.git
+[submodule "llc_games"]
+	path = llc_games
+	url = https://github.com/asm128/llc_games
