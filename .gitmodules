@@ -1,7 +1,7 @@
 [submodule "llc"]
 	path = llc
 	url = https://github.com/asm128/llc
-	branch = llb_baseline
+	branch = ssiege_resu
 [submodule "llt"]
 	path = llt
 	url = https://github.com/asm128/llt
@@ -9,15 +9,15 @@
 [submodule "llc_data"]
 	path = llc_data
 	url = https://github.com/asm128/llc_data
-	branch = llb_baseline
+	branch = ssiege_resu
 [submodule "llc_samples"]
 	path = llc_samples
 	url = https://github.com/asm128/llc_samples
-	branch = llb_baseline
+	branch = ssiege_resu
 [submodule "llc_samples_data"]
 	path = llc_samples_data
 	url = https://github.com/asm128/llc_samples_data
-	branch = llb_baseline
+	branch = ssiege_resu
 [submodule "llc_benchmark"]
 	path = llc_benchmark
 	url = https://github.com/asm128/llc_benchmark.git
@@ -34,3 +34,8 @@
 [submodule "llc_games"]
 	path = llc_games
 	url = https://github.com/asm128/llc_games
+	branch = ssiege_resu
+[submodule "llc_games_data"]
+	branch = ssiege_resu
+	path = llc_games_data
+	url = https://github.com/asm128/llc_games_data
