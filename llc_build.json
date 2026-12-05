@@ -7,7 +7,6 @@
   },
   "toolchains": {
     "msvc": {
-      "base": "",
       "tools": {
         "compiler": "cl.exe",
         "assembler": "ml64.exe",
@@ -18,15 +17,13 @@
 			"output_extensions": {
 				"StaticLibrary": ".lib",
 				"DynamicLibrary": ".dll",
-				"Application": ".exe",
-				"Raw": ""
+				"Application": ".exe"
 			},
       "compile": {
         "common": "/nologo /c /EHsc /std:c++20 /W4 /WX /sdl /permissive-",
         "Debug": "/Od /MDd /Zi /D_DEBUG",
         "Release": "/O2 /Gy /Oi /GL /MD /Zi /DNDEBUG",
         "console": "/D_CONSOLE",
-        "window": "",
         "output": "/Fo:",
         "program_database": "/Fd:",
         "define": "/D",
@@ -34,24 +31,20 @@
       },
       "archive": {
         "common": "/NOLOGO /WX",
-        "Debug": "",
         "Release": "/LTCG",
         "output": "/OUT:"
       },
       "link": {
         "common": "/NOLOGO /DEBUG /INCREMENTAL:NO",
-        "Debug": "",
         "Release": "/LTCG",
         "output": "/OUT:",
         "library_path": "/LIBPATH:",
-        "library": "",
         "DynamicLibrary": "/DLL",
         "console": "/SUBSYSTEM:CONSOLE",
         "window": "/SUBSYSTEM:WINDOWS"
       }
     },
     "gcc": {
-      "base": "",
       "tools": {
         "compiler": "g++",
         "assembler": "as",
@@ -61,36 +54,25 @@
       "object_extension": ".o",
 			"output_extensions": {
 				"StaticLibrary": ".a",
-				"DynamicLibrary": ".so",
-				"Application": "",
-				"Raw": ""
+				"DynamicLibrary": ".so"
 			},
       "compile": {
         "common": "-c -std=c++20 -Wall -Werror",
         "Debug": "-O0 -g",
         "Release": "-O3",
-        "console": "",
-        "window": "",
         "output": "-o ",
         "define": "-D",
         "include": "-I"
       },
       "archive": {
-        "common": "rcs",
-        "Debug": "",
-        "Release": "",
-        "output": ""
+				"common": "rcs"
       },
       "link": {
-        "common": "",
         "Debug": "-g",
         "Release": "-O3",
         "output": "-o ",
         "library_path": "-L",
-				"library": "",
-        "DynamicLibrary": "-shared",
-        "console": "",
-        "window": ""
+				"DynamicLibrary": "-shared"
       }
     },
     "arm_gcc": {
