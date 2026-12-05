@@ -7,90 +7,109 @@
   },
   "toolchains": {
     "msvc": {
-      "tools": {
-        "compiler": "cl.exe",
-        "assembler": "ml64.exe",
-        "librarian": "lib.exe",
-        "linker": "link.exe"
-      },
-      "object_extension": ".obj",
 			"output_extensions": {
+				"Object": ".obj",
 				"StaticLibrary": ".lib",
 				"DynamicLibrary": ".dll",
 				"Application": ".exe"
 			},
-      "compile": {
-        "common": "/nologo /c /EHsc /std:c++20 /W4 /WX /sdl /permissive-",
-        "Debug": "/Od /MDd /Zi /D_DEBUG",
-        "Release": "/O2 /Gy /Oi /GL /MD /Zi /DNDEBUG",
-        "console": "/D_CONSOLE",
-        "output": "/Fo:",
-        "program_database": "/Fd:",
-        "define": "/D",
-        "include": "/I"
-      },
-      "archive": {
-        "common": "/NOLOGO /WX",
-        "Release": "/LTCG",
-        "output": "/OUT:"
-      },
-      "link": {
-        "common": "/NOLOGO /DEBUG /INCREMENTAL:NO",
-        "Release": "/LTCG",
-        "output": "/OUT:",
-        "library_path": "/LIBPATH:",
-        "DynamicLibrary": "/DLL",
-        "console": "/SUBSYSTEM:CONSOLE",
-        "window": "/SUBSYSTEM:WINDOWS"
+			"actions": {
+				"compile": {
+					"tool": "cl.exe",
+					"args": {
+						"common": "/nologo /c /EHsc /std:c++20 /W4 /WX /sdl /permissive-",
+						"Debug": "/Od /MDd /Zi /D_DEBUG",
+						"Release": "/O2 /Gy /Oi /GL /MD /Zi /DNDEBUG",
+						"console": "/D_CONSOLE",
+						"output": "/Fo:",
+						"program_database": "/Fd:",
+						"define": "/D",
+						"include": "/I"
+					}
+				},
+				"archive": {
+					"tool": "lib.exe",
+					"args": {
+						"common": "/NOLOGO /WX",
+						"Release": "/LTCG",
+						"output": "/OUT:"
+					}
+				},
+				"link": {
+					"tool": "link.exe",
+					"args": {
+						"common": "/NOLOGO /DEBUG /INCREMENTAL:NO",
+						"Release": "/LTCG",
+						"output": "/OUT:",
+						"library_path": "/LIBPATH:",
+						"DynamicLibrary": "/DLL",
+						"console": "/SUBSYSTEM:CONSOLE",
+						"window": "/SUBSYSTEM:WINDOWS"
+					}
+				}
+			},
+			"targets": {
+				"Object": ["compile"],
+				"StaticLibrary": ["compile", "archive"],
+				"Application": ["compile", "link"],
+				"DynamicLibrary": ["compile", "link"]
       }
     },
     "gcc": {
-      "tools": {
-        "compiler": "g++",
-        "assembler": "as",
-        "librarian": "ar",
-        "linker": "g++"
-      },
-      "object_extension": ".o",
 			"output_extensions": {
+				"Object": ".o",
 				"StaticLibrary": ".a",
 				"DynamicLibrary": ".so"
 			},
-      "compile": {
-        "common": "-c -std=c++20 -Wall -Werror",
-        "Debug": "-O0 -g",
-        "Release": "-O3",
-        "output": "-o ",
-        "define": "-D",
-        "include": "-I"
-      },
-      "archive": {
-				"common": "rcs"
-      },
-      "link": {
-        "Debug": "-g",
-        "Release": "-O3",
-        "output": "-o ",
-        "library_path": "-L",
-				"DynamicLibrary": "-shared"
+			"actions": {
+				"compile": {
+					"tool": "g++",
+					"args": {
+						"common": "-c -std=c++20 -Wall -Werror",
+						"Debug": "-O0 -g",
+						"Release": "-O3",
+						"output": "-o ",
+						"define": "-D",
+						"include": "-I"
+					}
+				},
+				"archive": {
+					"tool": "ar",
+					"args": {
+						"common": "rcs"
+					}
+				},
+				"link": {
+					"tool": "g++",
+					"args": {
+						"Debug": "-g",
+						"Release": "-O3",
+						"output": "-o ",
+						"library_path": "-L",
+						"DynamicLibrary": "-shared"
+					}
+				}
+			},
+			"targets": {
+				"Object": ["compile"],
+				"StaticLibrary": ["compile", "archive"],
+				"Application": ["compile", "link"],
+				"DynamicLibrary": ["compile", "link"]
       }
     },
     "arm_gcc": {
-      "tools": {
-        "compiler": "arm-linux-gnueabihf-g++",
-        "assembler": "arm-linux-gnueabihf-as",
-        "librarian": "arm-linux-gnueabihf-ar",
-        "linker": "arm-linux-gnueabihf-g++"
+			"actions": {
+				"compile": {"tool": "arm-linux-gnueabihf-g++"},
+				"archive": {"tool": "arm-linux-gnueabihf-ar"},
+				"link": {"tool": "arm-linux-gnueabihf-g++"}
       },
       "base": "gcc"
     },
     "xtensa_gcc": {
-      "tools": {
-        "compiler": "xtensa-esp32-elf-gcc",
-        "assembler": "xtensa-esp32-elf-as",
-        "librarian": "xtensa-esp32-elf-ar",
-        "linker": "xtensa-esp32-elf-gcc",
-        "image": "espflash"
+			"actions": {
+				"compile": {"tool": "xtensa-esp32-elf-gcc"},
+				"archive": {"tool": "xtensa-esp32-elf-ar"},
+				"link": {"tool": "xtensa-esp32-elf-gcc"}
       },
 			"output_extensions": {
 				"Raw": ".bin"
