@@ -39,15 +39,11 @@
       }
     },
     "arm_gcc": {
-			"compile": {"tool": "arm-linux-gnueabihf-g++"},
-			"archive": {"tool": "arm-linux-gnueabihf-ar"},
-			"link": {"tool": "arm-linux-gnueabihf-g++"},
+			"prefix": "arm-linux-gnueabihf-",
       "base": "gcc"
     },
     "xtensa_gcc": {
-			"compile": {"tool": "xtensa-esp32-elf-gcc"},
-			"archive": {"tool": "xtensa-esp32-elf-ar"},
-			"link": {"tool": "xtensa-esp32-elf-gcc"},
+			"prefix": "xtensa-esp32-elf-",
       "base": "gcc"
     }
   },
