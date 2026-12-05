@@ -5,7 +5,7 @@
 [submodule "llt"]
 	path = llt
 	url = https://github.com/asm128/llt
-	branch = esp32_build_setup
+	branch = safe_pointer_recovery
 [submodule "llc_data"]
 	path = llc_data
 	url = https://github.com/asm128/llc_data
