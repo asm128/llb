@@ -1,11 +1,11 @@
 [submodule "llc"]
 	path = llc
 	url = https://github.com/asm128/llc
-	branch = llb_baseline
+	branch = gui_theme_image
 [submodule "llt"]
 	path = llt
 	url = https://github.com/asm128/llt
-	branch = llb_baseline
+	branch = esp32_build_setup
 [submodule "llc_data"]
 	path = llc_data
 	url = https://github.com/asm128/llc_data
