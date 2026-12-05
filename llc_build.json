@@ -1,119 +1,58 @@
 {
-  "current": {
-    "platform": "windows_x64",
-    "collection": "llc",
-    "target": "jen",
-    "configuration": "Debug"
-  },
   "toolchains": {
     "msvc": {
-			"output_extensions": {
-				"Object": ".obj",
-				"StaticLibrary": ".lib",
-				"DynamicLibrary": ".dll",
-				"Application": ".exe"
+			"obj": {
+				"cmd": "cl.exe /nologo /c /EHsc /std:c++20 /W4 /WX /sdl /permissive- /Fd:{project}.pdb /Fo:{source}.obj",
+				"debug": "/Od /MDd /Zi /D_DEBUG",
+				"release": "/O2 /Gy /Oi /GL /MD /Zi /DNDEBUG"
 			},
-			"actions": {
-				"compile": {
-					"tool": "cl.exe",
-					"args": {
-						"common": "/nologo /c /EHsc /std:c++20 /W4 /WX /sdl /permissive-",
-						"Debug": "/Od /MDd /Zi /D_DEBUG",
-						"Release": "/O2 /Gy /Oi /GL /MD /Zi /DNDEBUG",
-						"console": "/D_CONSOLE",
-						"output": "/Fo:",
-						"program_database": "/Fd:",
-						"define": "/D",
-						"include": "/I"
-					}
-				},
-				"archive": {
-					"tool": "lib.exe",
-					"args": {
-						"common": "/NOLOGO /WX",
-						"Release": "/LTCG",
-						"output": "/OUT:"
-					}
-				},
-				"link": {
-					"tool": "link.exe",
-					"args": {
-						"common": "/NOLOGO /DEBUG /INCREMENTAL:NO",
-						"Release": "/LTCG",
-						"output": "/OUT:",
-						"library_path": "/LIBPATH:",
-						"DynamicLibrary": "/DLL",
-						"console": "/SUBSYSTEM:CONSOLE",
-						"window": "/SUBSYSTEM:WINDOWS"
-					}
-				}
+			"lib": {
+				"cmd": "lib.exe /NOLOGO /WX /OUT:{project}.lib",
+				"release": "/LTCG"
 			},
-			"targets": {
-				"Object": ["compile"],
-				"StaticLibrary": ["compile", "archive"],
-				"Application": ["compile", "link"],
-				"DynamicLibrary": ["compile", "link"]
+			"dll": {
+				"cmd": "link.exe /NOLOGO /DLL /OUT:{project}.dll",
+				"debug": "/DEBUG",
+				"release": "/LTCG /INCREMENTAL:NO"
+			},
+			"app": {
+				"cmd": "link.exe /NOLOGO /OUT:{project}.exe",
+				"debug": "/DEBUG",
+				"release": "/LTCG /INCREMENTAL:NO",
+				"window": "/SUBSYSTEM:WINDOWS",
+				"console": "/SUBSYSTEM:CONSOLE"
       }
     },
     "gcc": {
-			"output_extensions": {
-				"Object": ".o",
-				"StaticLibrary": ".a",
-				"DynamicLibrary": ".so"
+			"compile": {
+				"tool": "g++ -c -std=c++20 -Wall -Werror -o {source}.o",
+				"debug": "-O0 -g",
+				"release": "-O3",
+				"define": "-D",
+				"include": "-I"
 			},
-			"actions": {
-				"compile": {
-					"tool": "g++",
-					"args": {
-						"common": "-c -std=c++20 -Wall -Werror",
-						"Debug": "-O0 -g",
-						"Release": "-O3",
-						"output": "-o ",
-						"define": "-D",
-						"include": "-I"
-					}
-				},
-				"archive": {
-					"tool": "ar",
-					"args": {
-						"common": "rcs"
-					}
-				},
-				"link": {
-					"tool": "g++",
-					"args": {
-						"Debug": "-g",
-						"Release": "-O3",
-						"output": "-o ",
-						"library_path": "-L",
-						"DynamicLibrary": "-shared"
-					}
-				}
+			"archive": {
+				"tool": "ar rcs {project}.a"
 			},
-			"targets": {
-				"Object": ["compile"],
-				"StaticLibrary": ["compile", "archive"],
-				"Application": ["compile", "link"],
-				"DynamicLibrary": ["compile", "link"]
+			"link": {
+				"tool": "g++",
+				"debug": "-g",
+				"release": "-O3",
+				"dll": ["-shared", "-o {project}.so"],
+				"app": ["-o {project}"],
+				"cmd": ["-o {project}"]
       }
     },
     "arm_gcc": {
-			"actions": {
-				"compile": {"tool": "arm-linux-gnueabihf-g++"},
-				"archive": {"tool": "arm-linux-gnueabihf-ar"},
-				"link": {"tool": "arm-linux-gnueabihf-g++"}
-      },
+			"compile": {"tool": "arm-linux-gnueabihf-g++"},
+			"archive": {"tool": "arm-linux-gnueabihf-ar"},
+			"link": {"tool": "arm-linux-gnueabihf-g++"},
       "base": "gcc"
     },
     "xtensa_gcc": {
-			"actions": {
-				"compile": {"tool": "xtensa-esp32-elf-gcc"},
-				"archive": {"tool": "xtensa-esp32-elf-ar"},
-				"link": {"tool": "xtensa-esp32-elf-gcc"}
-      },
-			"output_extensions": {
-				"Raw": ".bin"
-			},
+			"compile": {"tool": "xtensa-esp32-elf-gcc"},
+			"archive": {"tool": "xtensa-esp32-elf-ar"},
+			"link": {"tool": "xtensa-esp32-elf-gcc"},
       "base": "gcc"
     }
   },
