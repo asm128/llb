@@ -25,6 +25,7 @@
         "Debug": "/Od /MDd /Zi /D_DEBUG",
         "Release": "/O2 /Gy /Oi /GL /MD /Zi /DNDEBUG",
         "output": "/Fo:",
+        "program_database": "/Fd:",
         "define": "/D",
         "include": "/I"
       },
