@@ -34,3 +34,7 @@
 [submodule "llc_games"]
 	path = llc_games
 	url = https://github.com/asm128/llc_games
+[submodule "MELINA"]
+	path = MELINA
+	url = https://github.com/asm128/MELINA.git
+	branch = main
