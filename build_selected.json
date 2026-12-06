@@ -1,0 +1,10 @@
+{
+    "schema":  "llc.build.selection.v4",
+    "workspace_file":  "build_workspace.json",
+    "current":  {
+                    "platform":  "windows_x64",
+                    "collection":  "llc",
+                    "target":  "llc",
+                    "configuration":  "Debug"
+                }
+}
