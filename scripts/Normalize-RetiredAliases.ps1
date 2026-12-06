@@ -198,6 +198,7 @@ $encoding = [System.Text.UTF8Encoding]::new($false)
 $names = @($map.Keys | Sort-Object Length -Descending | ForEach-Object { [regex]::Escape($_) })
 $retiredErrors = 'OS_(?:ERROR|BUSY|INVALID_PARAMETER|NOT_FOUND|NO_MEMORY|OK)'
 $tokenPattern = '(?s)(?<literalLeft>"(?:\\.|[^"\\])*")(?<beforeOp>\s*)(?<comparison>==|!=)(?<afterOp>\s*)(?<comparisonRight>[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)|(?<stringInit>\b(?:::llc::|llc::)string\s+[A-Za-z_]\w*\s*=\s*[^;\r\n]*\?[^;\r\n]*;)|(?<connectionAssign>\b[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*\.Connection\s*=\s*[^;\r\n]*\?\s*"(?:\\.|[^"\\])*"\s*:\s*"(?:\\.|[^"\\])*"\s*;)|"(?:\\.|[^"\\])*"|''(?:\\.|[^''\\])*''|/\*.*?\*/|//[^\r\n]*|(?<![A-Za-z0-9_])(?<receiver>[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\.append_string\s*\(|(?<![A-Za-z0-9_])(?<staticView>[A-Za-z_]\w*)\.as\s*<\s*(?:::llc::)?sc_c\s*>\s*\(\s*\)|(?<![A-Za-z0-9_:])digit\s*\(\s*(?<digitArg>[A-Za-z_]\w*)\s*\)|(?<![A-Za-z0-9_])(?:(?:::)?llc::)?' + $retiredErrors + '(?![A-Za-z0-9_])|(?<![A-Za-z0-9_])(?:' + ($names -join '|') + ')(?![A-Za-z0-9_])'
+$failureMacroPattern = '(?s)"(?:\\.|[^"\\])*"|''(?:\\.|[^''\\])*''|/\*.*?\*/|//[^\r\n]*|(?<![A-Za-z0-9_])(?<failureMacro>llc_necs|llc_necall|gthrow_if|gsthrow_if)(?![A-Za-z0-9_])'
 $tokenPattern = '(?m)(?<macroDefinition>^[ \t]*#[ \t]*(?:define|undef)\b(?:[^\r\n]*\\\r?\n)*[^\r\n]*)|' + $tokenPattern
 try {
 Write-Feedback ('Mode: ' + $(if($Apply) { 'APPLY' } else { 'DRY RUN' }))
@@ -235,7 +236,18 @@ foreach($file in $files) {
     }
     $after = [regex]::Replace($after, $tokenPattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match)
         if($protectedAliasNames.ContainsKey($match.Index)) { return $match.Value }
-        if($match.Groups['macroDefinition'].Success) { return $match.Value }
+        if($match.Groups['macroDefinition'].Success) {
+            $definition = $match.Value
+            $directive = [regex]::Match($definition, '\A[ \t]*#[ \t]*(?<kind>define|undef)\b[ \t]*(?<name>[A-Za-z_]\w*)')
+            if(-not $directive.Success -or $directive.Groups['kind'].Value -ne 'define') { return $definition }
+            $bodyStart = $directive.Groups['name'].Index + $directive.Groups['name'].Length
+            $body = $definition.Substring($bodyStart)
+            $body = [regex]::Replace($body, $failureMacroPattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($bodyMatch)
+                if(-not $bodyMatch.Groups['failureMacro'].Success) { return $bodyMatch.Value }
+                return [string]$map[$bodyMatch.Value]
+            })
+            return $definition.Substring(0, $bodyStart) + $body
+        }
         if($match.Groups['literalLeft'].Success) {
             return $match.Groups['comparisonRight'].Value + $match.Groups['beforeOp'].Value + $match.Groups['comparison'].Value + $match.Groups['afterOp'].Value + $match.Groups['literalLeft'].Value
         }
