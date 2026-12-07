@@ -45,40 +45,40 @@
       "host": "windows",
       "toolchain": "msvc",
       "output": "x64",
-      "defines": ["_WINDOWS"]
+      "args": "/D_WINDOWS"
     },
     "linux_xcb_x64": {
       "host": "linux",
       "toolchain": "gcc",
       "output": "Linux.x64",
-      "defines": ["LLC_XCB"]
+      "args": "-DLLC_XCB"
     },
     "linux_fb0_x64": {
       "host": "linux",
       "toolchain": "gcc",
       "output": "LinuxFB.x64",
-      "defines": ["LLC_FRAMEBUFFER"]
+      "args": "-DLLC_FRAMEBUFFER"
     },
     "linux_xcb_arm": {
       "host": "linux",
       "toolchain": "gcc",
       "prefix": 1,
       "output": "Linux.ARM",
-      "defines": ["LLC_XCB"]
+      "args": "-DLLC_XCB"
     },
     "linux_fb0_arm": {
       "host": "linux",
       "toolchain": "gcc",
       "prefix": 1,
       "output": "LinuxFB.ARM",
-      "defines": ["LLC_FRAMEBUFFER"]
+      "args": "-DLLC_FRAMEBUFFER"
     },
     "esp32": {
       "host": "windows",
       "toolchain": "gcc",
       "prefix": 2,
       "output": "ESP32",
-      "defines": ["LLC_ESP32"]
+      "args": "-DLLC_ESP32"
     }
   }
 }
