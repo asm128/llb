@@ -9,7 +9,7 @@
 [submodule "llc_data"]
 	path = llc_data
 	url = https://github.com/asm128/llc_data
-	branch = llb_baseline
+	branch = master
 [submodule "llc_samples"]
 	path = llc_samples
 	url = https://github.com/asm128/llc_samples
@@ -17,11 +17,7 @@
 [submodule "llc_samples_data"]
 	path = llc_samples_data
 	url = https://github.com/asm128/llc_samples_data
-	branch = llb_baseline
-[submodule "llc_benchmark"]
-	path = llc_benchmark
-	url = https://github.com/asm128/llc_benchmark.git
-	branch = llb_baseline
+	branch = master
 [submodule "jsoncpp"]
 	path = jsoncpp
 	url = https://github.com/open-source-parsers/jsoncpp.git
@@ -34,4 +30,8 @@
 [submodule "llc_games"]
 	path = llc_games
 	url = https://github.com/asm128/llc_games
+	branch = master
+[submodule "llc_games_data"]
+	path = llc_games_data
+	url = https://github.com/asm128/llc_games_data
 	branch = master
