@@ -1,0 +1,84 @@
+{
+  "toolchains": {
+    "msvc": {
+			"obj": {
+				"cmd": "cl.exe /nologo /c /EHsc /std:c++20 /W4 /WX /sdl /permissive- /Fd:{project}.pdb /Fo:{source}.obj",
+				"debug": "/Od /MDd /Zi /D_DEBUG",
+				"release": "/O2 /Gy /Oi /GL /MD /Zi /DNDEBUG"
+			},
+			"lib": {
+				"cmd": "lib.exe /NOLOGO /WX /OUT:{project}.lib",
+				"release": "/LTCG"
+			},
+			"dll": {
+				"cmd": "link.exe /NOLOGO /DLL /OUT:{project}.dll",
+				"debug": "/DEBUG",
+				"release": "/LTCG /INCREMENTAL:NO"
+			},
+			"app": {
+				"cmd": "link.exe /NOLOGO /OUT:{project}.exe",
+				"debug": "/DEBUG",
+				"release": "/LTCG /INCREMENTAL:NO",
+				"window": "/SUBSYSTEM:WINDOWS",
+				"console": "/SUBSYSTEM:CONSOLE"
+      }
+    },
+    "gcc": {
+			"prefix": ["", "arm-linux-gnueabihf-", "xtensa-esp32-elf-"],
+			"compile": {
+				"tool": "g++ -c -std=c++20 -Wall -Werror -o {source}.o",
+				"debug": "-O0 -g",
+				"release": "-O3"
+			},
+			"archive": {
+				"tool": "ar rcs {project}.a"
+			},
+			"link": {
+				"tool": "g++",
+				"debug": "-g",
+				"release": "-O3"
+      }
+    }
+  },
+  "platforms": {
+    "windows_x64": {
+      "host": "windows",
+      "toolchain": "msvc",
+      "output": "x64",
+      "args": "/D_WINDOWS"
+    },
+    "linux_xcb_x64": {
+      "host": "linux",
+      "toolchain": "gcc",
+      "output": "Linux.x64",
+      "args": "-DLLC_XCB"
+    },
+    "linux_fb0_x64": {
+      "host": "linux",
+      "toolchain": "gcc",
+      "output": "LinuxFB.x64",
+      "args": "-DLLC_FRAMEBUFFER"
+    },
+    "linux_xcb_arm": {
+      "host": "linux",
+      "toolchain": "gcc",
+      "prefix": 1,
+      "output": "Linux.ARM",
+      "args": "-DLLC_XCB"
+    },
+    "linux_fb0_arm": {
+      "host": "linux",
+      "toolchain": "gcc",
+      "prefix": 1,
+      "output": "LinuxFB.ARM",
+      "args": "-DLLC_FRAMEBUFFER"
+    },
+    "esp32": {
+      "host": "windows",
+      "toolchain": "gcc",
+      "prefix": 2,
+      "output": "ESP32",
+      "args": "-DLLC_ESP32"
+    }
+  }
+}
