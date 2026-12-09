@@ -1,26 +1,29 @@
 {
   "toolchains": {
     "msvc": {
-			"obj": {
-				"cmd": "cl.exe /nologo /c /EHsc /std:c++20 /W4 /WX /sdl /permissive- /Fd:{project}.pdb /Fo:{source}.obj",
+			"compile": {
+				"tool": "cl.exe /nologo /c /EHsc /std:c++20 /W4 /WX /sdl /permissive- /Fd:{project}.pdb /Fo:{source}.obj",
 				"debug": "/Od /MDd /Zi /D_DEBUG",
 				"release": "/O2 /Gy /Oi /GL /MD /Zi /DNDEBUG"
 			},
-			"lib": {
-				"cmd": "lib.exe /NOLOGO /WX /OUT:{project}.lib",
+			"static": {
+				"tool": "lib.exe /NOLOGO /WX /OUT:{project}.lib",
 				"release": "/LTCG"
 			},
-			"dll": {
-				"cmd": "link.exe /NOLOGO /DLL /OUT:{project}.dll",
+			"dynamic": {
+				"tool": "link.exe /NOLOGO /DLL /OUT:{project}.dll",
 				"debug": "/DEBUG",
 				"release": "/LTCG /INCREMENTAL:NO"
 			},
-			"app": {
-				"cmd": "link.exe /NOLOGO /OUT:{project}.exe",
+			"window": {
+				"tool": "link.exe /NOLOGO /OUT:{project}.exe /SUBSYSTEM:WINDOWS",
 				"debug": "/DEBUG",
-				"release": "/LTCG /INCREMENTAL:NO",
-				"window": "/SUBSYSTEM:WINDOWS",
-				"console": "/SUBSYSTEM:CONSOLE"
+				"release": "/LTCG /INCREMENTAL:NO"
+			},
+			"console": {
+				"tool": "link.exe /NOLOGO /OUT:{project}.exe /SUBSYSTEM:CONSOLE",
+				"debug": "/DEBUG",
+				"release": "/LTCG /INCREMENTAL:NO"
       }
     },
     "gcc": {
@@ -30,10 +33,20 @@
 				"debug": "-O0 -g",
 				"release": "-O3"
 			},
-			"archive": {
+			"static": {
 				"tool": "ar rcs {project}.a"
 			},
-			"link": {
+			"dynamic": {
+				"tool": "g++",
+				"debug": "-g",
+				"release": "-O3"
+			},
+			"window": {
+				"tool": "g++",
+				"debug": "-g",
+				"release": "-O3"
+			},
+			"console": {
 				"tool": "g++",
 				"debug": "-g",
 				"release": "-O3"
