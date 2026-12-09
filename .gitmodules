@@ -1,7 +1,7 @@
 [submodule "llc"]
 	path = llc
 	url = https://github.com/asm128/llc
-	branch = master
+	branch = codex/melina_master_recovery
 [submodule "llt"]
 	path = llt
 	url = https://github.com/asm128/llt
@@ -13,7 +13,7 @@
 [submodule "llc_samples"]
 	path = llc_samples
 	url = https://github.com/asm128/llc_samples
-	branch = master
+	branch = codex/melina_master_recovery
 [submodule "llc_samples_data"]
 	path = llc_samples_data
 	url = https://github.com/asm128/llc_samples_data
@@ -35,3 +35,7 @@
 	path = llc_games_data
 	url = https://github.com/asm128/llc_games_data
 	branch = master
+[submodule "MELINA"]
+	path = MELINA
+	url = https://github.com/asm128/MELINA.git
+	branch = codex/melina_loopback
