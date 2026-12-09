@@ -2,26 +2,26 @@
   "toolchains": {
     "msvc": {
 			"compile": {
-				"tool": "cl.exe /nologo /c /EHsc /std:c++20 /W4 /WX /sdl /permissive- /Fd:{project}.pdb /Fo:{source}.obj",
+				"tool": "cl.exe /nologo /c /EHsc /std:c++20 /W4 /WX /sdl /permissive- /Fd:%OBJECT%/%PROJECT%.pdb /Fo:%OBJECT%/",
 				"debug": "/Od /MDd /Zi /D_DEBUG",
 				"release": "/O2 /Gy /Oi /GL /MD /Zi /DNDEBUG"
 			},
 			"static": {
-				"tool": "lib.exe /NOLOGO /WX /OUT:{project}.lib",
+				"tool": "lib.exe /NOLOGO /WX /OUT:%OUTPUT%/%PROJECT%.lib",
 				"release": "/LTCG"
 			},
 			"dynamic": {
-				"tool": "link.exe /NOLOGO /DLL /OUT:{project}.dll",
+				"tool": "link.exe /NOLOGO /DLL /OUT:%OUTPUT%/%PROJECT%.dll",
 				"debug": "/DEBUG",
 				"release": "/LTCG /INCREMENTAL:NO"
 			},
 			"window": {
-				"tool": "link.exe /NOLOGO /OUT:{project}.exe /SUBSYSTEM:WINDOWS",
+				"tool": "link.exe /NOLOGO /OUT:%OUTPUT%/%PROJECT%.exe /SUBSYSTEM:WINDOWS",
 				"debug": "/DEBUG",
 				"release": "/LTCG /INCREMENTAL:NO"
 			},
 			"console": {
-				"tool": "link.exe /NOLOGO /OUT:{project}.exe /SUBSYSTEM:CONSOLE",
+				"tool": "link.exe /NOLOGO /OUT:%OUTPUT%/%PROJECT%.exe /SUBSYSTEM:CONSOLE",
 				"debug": "/DEBUG",
 				"release": "/LTCG /INCREMENTAL:NO"
       }
