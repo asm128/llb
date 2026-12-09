@@ -21,12 +21,15 @@
 [submodule "jsoncpp"]
 	path = jsoncpp
 	url = https://github.com/open-source-parsers/jsoncpp.git
+	branch = master
 [submodule "nlohmann_json"]
 	path = nlohmann_json
 	url = https://github.com/nlohmann/json.git
+	branch = master
 [submodule "rapidjson"]
 	path = rapidjson
 	url = https://github.com/Tencent/rapidjson.git
+	branch = master
 [submodule "llc_games"]
 	path = llc_games
 	url = https://github.com/asm128/llc_games
