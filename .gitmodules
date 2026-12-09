@@ -38,4 +38,4 @@
 [submodule "MELINA"]
 	path = MELINA
 	url = https://github.com/asm128/MELINA.git
-	branch = codex/melina_lean_recovery
+	branch = codex/melina_loopback
