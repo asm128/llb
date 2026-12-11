@@ -5,7 +5,7 @@
 [submodule "llt"]
 	path = llt
 	url = https://github.com/asm128/llt
-	branch = master
+	branch = gui_drag_master
 [submodule "llc_data"]
 	path = llc_data
 	url = https://github.com/asm128/llc_data
