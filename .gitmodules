@@ -13,7 +13,7 @@
 [submodule "llc_samples"]
 	path = llc_samples
 	url = https://github.com/asm128/llc_samples
-	branch = codex/qwen_event_chat
+	branch = codex/qwen_melina_integration
 [submodule "llc_samples_data"]
 	path = llc_samples_data
 	url = https://github.com/asm128/llc_samples_data
