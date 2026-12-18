@@ -9,4 +9,10 @@ Release*/
 codex_build/
 *.diagsession 
 Output-DiagnosticsHub.txt
-/llc_ro_data/
+llc_ro_data/
+llc_index.html
+llc_content.html
+index.html
+content.html
+index.lli
+content.lli
